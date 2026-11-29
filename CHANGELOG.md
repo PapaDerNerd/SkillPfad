@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.12.8
+- Alchemie: Route wow-professions, Schritt 290-300 heißt jetzt richtig „Erheblicher Trank der Raserei“ (Major Frenzy Potion; 3 Pestblüte, 2 Blindkraut, Magieerfüllte Phiole). Vorher stand dort der falsche Name „Großer Frenzy-Trank“. Rezept beim Händlergunst-Händler (Apothekerin Durelle).
+- Geprüft: QuestieDB 1.1.7 (Berufsquests, Händler- und Lehrerorte unverändert), Questie 12.16.0, Auctionator 357, WoW-Client vom 25.11. (Interface weiter 16001), Hotfixes bis 25.11. (keine Änderung an Rezepten oder Fundorten).
+- Alchemy: wow-professions route, step 290-300 now has the correct recipe "Major Frenzy Potion" (3 Plaguebloom, 2 Blindweed, Imbued Vial) instead of the wrong name "Greater Frenzy Potion". Recipe from the Merchant's Favor vendor (Apothecary Durelle).
+- Checked: QuestieDB 1.1.7 (profession quests, vendor and trainer locations unchanged), Questie 12.16.0, Auctionator 357, WoW client of Nov 25 (interface still 16001), hotfixes up to Nov 25 (no change to recipes or locations).
+
+## 1.12.7
+- Fix: Nach einem Neustart/Einloggen zeigte die Reiterleiste wieder alle Berufe, obwohl in den Optionen nur einige ausgewählt waren; erst ein Klick auf ein Häkchen räumte sie auf. Die Reiter richten sich jetzt beim Öffnen des Fensters und beim Einloggen nach der Auswahl des Charakters.
+- Fix: After a restart/login the tab bar showed all professions again even though only some were selected in the options; only clicking a checkbox tidied it up. The tabs now follow the character's selection when the window opens and on login.
+
 ## 1.12.6
 - Händlergunst: neuer Tipp bei allen sieben Herstellungsberufen mit Lagerhändler, woher der Ruf für die höheren Rezepte kommt (Handwerksverfügungen: 75/125/200 Ruf, jede einmal täglich, keine Gunst).
 - Geprüft: QuestieDB 1.1.5 (Berufsquests unverändert; Handwerksverfügungen jetzt als täglich markiert), Auctionator 352, WoW-Client unverändert.
