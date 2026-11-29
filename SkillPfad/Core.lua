@@ -542,8 +542,8 @@ function ns.SyncSkills()
     for key in pairs(ns.defs) do
       if not learned[key] then c.off[key] = true end
     end
-    if ns.LayoutTabs then ns.LayoutTabs() end
   end
+  if ns.LayoutTabs then pcall(ns.LayoutTabs) end
   if ns.UpdateOptions then pcall(ns.UpdateOptions) end
 end
 

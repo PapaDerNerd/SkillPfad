@@ -197,7 +197,7 @@ ns.plans.alchemie = {
     S(165, 195, "Manatrank", KELP, 36, KINGS, 36), S(195, 225, "Naturschutztrank", LIFE, 36, KELP, 36),
     S(225, 230, "Naturschutztrank", LIFE, 12, KELP, 12), S(230, 240, "Großer Manatrank", KHAD, 20, GOLDT, 20),
     S(240, 265, "Trunk der Untotenentdeckung", ARTH, 35), S(265, 275, "Überragender Manatrank", SUN, 20, BLIND, 20),
-    S(275, 290, "Überragender Manatrank", SUN, 40, BLIND, 40), S(290, 300, "Großer Frenzy-Trank", PLAGUE, 51, BLIND, 34),
+    S(275, 290, "Überragender Manatrank", SUN, 40, BLIND, 40), S(290, 300, "Erheblicher Trank der Raserei", PLAGUE, 51, BLIND, 34),
   } },
 }
 

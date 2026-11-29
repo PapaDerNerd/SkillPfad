@@ -542,6 +542,7 @@ end
 function ns.OpenWindow(tab, auto)
   if not f:IsShown() then ns.PlaceWindow() end
   ns.autoOpened = auto and true or false
+  layoutTabs()   -- Reiter nach den Daten dieses Charakters (beim Laden der Datei waren sie noch nicht da)
   f:Show()
   showTab(tab or current)
 end
