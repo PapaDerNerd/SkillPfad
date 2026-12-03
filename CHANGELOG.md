@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.12.9
+- Neue Berufsquests aus QuestieDB 1.1.10 (Forever):
+  - „Grundlagen des Zeltens“ für alle Berufe mit Lager-Item (Horde: Brakk, Durotar; Allianz: Sam Sarsaparilla, Wald von Elwynn; Lvl 4).
+  - Lederverarbeitung 225 (Horde): „Leder für schlechtes Wetter“ bei Zet'gan, Hyjal (Lvl 54; 2 Unverwüstliches Rüstungsset + 1 Geschmeidiger unverwüstlicher Balg).
+  - Schneiderei 225 (Horde): „Nach Strich und Faden“ bei Kal'tinzan, Hyjal (Lvl 54; 6 Runenstoffballen).
+  - Schmiedekunst (Allianz): „Der Schmied des Steinbruchs“ bei Frast Dokner, Dun Morogh (Lvl 7; 12 Kupferbarren + 4 Gekräftigter Eberbalg).
+- Geprüft: QuestieDB 1.1.10 (Rassen-/Klassen-Voraussetzungen aller 111 bisherigen Berufsquests stimmen), Questie 12.18.0, Auctionator 358, TomTom 4.5.0, Hotfixes bis 1.12. (Pincer Bites/Skywall Souffle und SAF-T-Baupläne kommen in den Routen nicht vor). Waypoint UI zeigt SkillPfad-Wegpunkte über TomTom an.
+- New profession quests from QuestieDB 1.1.10 (Forever): "Camping 101" for every profession, "Leather for Inclement Weather" (Leatherworking 225, Horde, Hyjal), "Threading a Solution" (Tailoring 225, Horde, Hyjal), "The Quarry's Smith" (Blacksmithing, Alliance, Dun Morogh).
+- Checked: QuestieDB 1.1.10 (race/class requirements of all 111 existing profession quests match), Questie 12.18.0, Auctionator 358, TomTom 4.5.0, hotfixes up to Dec 1. Waypoint UI shows SkillPfad waypoints via TomTom.
+
 ## 1.12.8
 - Alchemie: Route wow-professions, Schritt 290-300 heißt jetzt richtig „Erheblicher Trank der Raserei“ (Major Frenzy Potion; 3 Pestblüte, 2 Blindkraut, Magieerfüllte Phiole). Vorher stand dort der falsche Name „Großer Frenzy-Trank“. Rezept beim Händlergunst-Händler (Apothekerin Durelle).
 - Geprüft: QuestieDB 1.1.7 (Berufsquests, Händler- und Lehrerorte unverändert), Questie 12.16.0, Auctionator 357, WoW-Client vom 25.11. (Interface weiter 16001), Hotfixes bis 25.11. (keine Änderung an Rezepten oder Fundorten).
