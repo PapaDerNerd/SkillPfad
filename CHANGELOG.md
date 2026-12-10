@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.10
+- Händlergunst-Ruf (Hotfix vom 8.12.): Handwerksverfügungen geben jetzt 175/225/300 Ruf (Geselle, Experte ab Stufe 20, Artisan ab Stufe 35) und zählen nur noch einmal statt täglich. Neu erwähnt: die einmaligen Quests „You're Hired!“ (3000 Ruf, 25 Gunst) und „Special Deliveries“ (4000 Ruf, 30 Gunst) im Händlergunst-Lager (deutsche Namen noch nicht in QuestieDB).
+- Geprüft: WoW-Client 1.60.1.71346 (Interface weiter 16001), QuestieDB 1.1.13 (Rassen-/Klassen-Voraussetzungen aller 136 Berufsquests stimmen), Questie 12.19.1, Auctionator 359, Hotfixes bis 9.12.
+- Merchant's Favor reputation (Dec 8 hotfix): Craftsman's Writs now give 175/225/300 reputation (Journeyman, Expert from level 20, Artisan from level 35) and count only once instead of daily. Now mentions the one-time quests "You're Hired!" (3000 reputation, 25 favor) and "Special Deliveries" (4000 reputation, 30 favor) at the Merchant's Favor camp.
+- Checked: WoW client 1.60.1.71346 (interface still 16001), QuestieDB 1.1.13 (race/class requirements of all 136 profession quests match), Questie 12.19.1, Auctionator 359, hotfixes up to Dec 9.
+
 ## 1.12.9
 - Neue Berufsquests aus QuestieDB 1.1.10 (Forever):
   - „Grundlagen des Zeltens“ für alle Berufe mit Lager-Item (Horde: Brakk, Durotar; Allianz: Sam Sarsaparilla, Wald von Elwynn; Lvl 4).
