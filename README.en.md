@@ -4,15 +4,15 @@
 
 **Profession guide for WoW Forever (Classic ruleset).** For all 12 professions SkillPfad shows the best path from 1 to 300: which recipe to craft next, the materials needed, where to get them, their auction house price, and optionally sets TomTom waypoints. The UI is available in **English and German** (chosen by client language, switch with `/sp lang de|en|auto`).
 
-![Cooking: "Now", alternatives and collapsible sections](docs/images/leder-guide.jpg)
+![Cooking: "Now", alternatives and collapsible sections](docs/images/1.13-guide.jpg)
 
 | Planning & the whole path | Options | Customize look |
 |---|---|---|
-| ![Planning and phase bar](docs/images/weg-planung.jpg) | ![Options](docs/images/optionen.jpg) | ![Customize look](docs/images/optik.jpg) |
+| ![Planning and phase bar](docs/images/1.13-weg-planung.jpg) | ![Options](docs/images/1.13-optionen.jpg) | ![Customize look](docs/images/1.13-optik.jpg) |
 
 | Mini window | Report a bug |
 |---|---|
-| ![Mini window](docs/images/mini.jpg) | ![Report a bug](docs/images/fehler-melden.jpg) |
+| ![Mini window](docs/images/1.13-mini.jpg) | ![Report a bug](docs/images/1.13-fehler-melden.jpg) |
 
 ## Features
 

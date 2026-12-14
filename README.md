@@ -4,15 +4,15 @@
 
 **Berufs-Guide für WoW Forever (Classic-Regelwerk).** SkillPfad zeigt dir für alle 12 Berufe den besten Weg von 1 bis 300: welches Rezept du als Nächstes herstellst, welches Material du brauchst, wo du es bekommst, was es im Auktionshaus kostet – und setzt auf Wunsch TomTom-Wegpunkte.
 
-![Kochen: „Jetzt“, Alternativen und einklappbare Abschnitte](docs/images/leder-guide.jpg)
+![Kochen: „Jetzt“, Alternativen und einklappbare Abschnitte](docs/images/1.13-guide.jpg)
 
 | Planung & der ganze Weg | Optionen | Optik anpassen |
 |---|---|---|
-| ![Planung und Phasenbalken](docs/images/weg-planung.jpg) | ![Optionen](docs/images/optionen.jpg) | ![Optik anpassen](docs/images/optik.jpg) |
+| ![Planung und Phasenbalken](docs/images/1.13-weg-planung.jpg) | ![Optionen](docs/images/1.13-optionen.jpg) | ![Optik anpassen](docs/images/1.13-optik.jpg) |
 
 | Mini-Fenster | Fehler melden |
 |---|---|
-| ![Mini-Fenster](docs/images/mini.jpg) | ![Fehler melden](docs/images/fehler-melden.jpg) |
+| ![Mini-Fenster](docs/images/1.13-mini.jpg) | ![Fehler melden](docs/images/1.13-fehler-melden.jpg) |
 
 ## Funktionen
 
