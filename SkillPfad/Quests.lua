@@ -1,7 +1,7 @@
 local ADDON, ns = ...
 
 -- Berufsquests, GENERIERT aus der Forever-Datenbank von QuestieDB (Texte teils von Hand).
--- Eintrag: { Skill ab, Fraktion (H/A/B=beide), Quest, Questgeber, Zone, Aufgabe, uiMapID, x, y }
+-- Eintrag: { Skill ab, Fraktion (H/A/B=beide), Quest, Questgeber, Zone, Aufgabe, uiMapID, x, y [, true = unabhaengig vom Skill zeigen] }
 ns.quests = {
   leder = {
     { 1, "A", "Grundlagen des Zeltens: Lederverarbeitung", "Sam Sarsaparilla", "Wald von Elwynn", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Adele Fielder (Wald von Elwynn) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1429, 44.9, 63.4 },
@@ -93,6 +93,7 @@ ns.quests = {
     { 210, "B", "Die Welt zu Euren Füßen", "Trenton Lighthammer", "Tanaris", "Lvl 40: Benötigt/abzugeben: Schwere Mithrilstiefel, Verschnörkelte Mithrilhose.", 1446, 51.4, 28.8 },
     { 210, "H", "Auf nach Booty Bay!", "Ochse", "Orgrimmar", "Weiter zu McGavan in Booty Bay, dann zu Galvan dem Alten (Schlingendorntal).", 1454, 80.5, 23.5 },
     { 210, "H", "Die alten Traditionen", "Aturk der Amboss", "Orgrimmar", "Experte Schmiedekunst: 4 Stahlbrustplatten + 4 Stahlplattenhelme, dann Booty Bay (McGavan) und Galvan der Alte. Seit Hotfix 17.11. gibt es das Rezept Orc-Kriegsgamaschen als Gegenstand; verloren? Ersatz bei Sumi in der Schmiedehütte nebenan.", 1454, 80.9, 23.3 },
+    { 225, "A", "Zurück an die Arbeit", "Trigg Ironhand", "Hyjal", "Lvl 54: 2 Verdichteter Wetzstein + 2 Verdichteter Schleifstein abgeben.", 2482, 15.8, 50.7 },
     { 250, "B", "Verderbnis", "Seril Scourgebane", "Winterquell", "Lvl 50: Stratholme – Schwarzgardisten-Schwertschmied töten, Insignien bringen.", 1452, 61.3, 37.2 },
     { 250, "B", "Schlangenstein der Schattenjägerin", "Kilram", "Winterquell", "Lvl 50: Schwarzfelsspitze – Schattenjägerin Vosh'gajin töten, Schlangenstein bringen.", 1452, 61.3, 37.1 },
     { 250, "B", "Süße Beschaulichkeit", "Lilith die Liebliche", "Winterquell", "Lvl 50: Stratholme – Purpurroten Hammerschmied töten, Schürze mitbringen.", 1452, 61.3, 37.1 },
@@ -120,6 +121,7 @@ ns.quests = {
     { 200, "H", "Goblin-Ingenieurskunst", "Graham Van Talen", "Unterstadt", "Lvl 30: Handbuch der Ingenieur-Disziplinen zu Nixx Sprocketspring in Gadgetzan bringen. Goblin oder Gnom ist eine endgültige Wahl!", 1458, 75.3, 73.1 },
     { 200, "H", "Zeigt Eure Arbeit", "Oglethorpe Obnoticus", "Schlingendorntal", "20 Große Eisenbomben, 20 Robustes Dynamit, 5 Explodierende Schafe abgeben.", 1434, 28.4, 76.3 },
     { 200, "H", "Der Schwur der Geheimhaltung", "Oglethorpe Obnoticus", "Schlingendorntal", "Lvl 30: Benötigt/abzugeben: Oglethorpes unterschriebener Schwur.", 1434, 28.4, 76.3 },
+    { 225, "A", "Reparieren geht über Studieren", "Hnaz Blunderflame", "Hyjal", "Lvl 54: 2 Mithrilgehäuse + 1 Mechanisches Reparierset abgeben.", 2482, 15.6, 50.0 },
     { 250, "B", "Euer eigener Yeti", "Umi Rumplesnicker", "Winterquell", "Lvl 55.", 1452, 60.9, 37.6 },
   },
   schneider = {
@@ -154,7 +156,11 @@ ns.quests = {
   },
   angeln = {
     { 1, "A", "Grundlagen des Zeltens: Angeln", "Sam Sarsaparilla", "Wald von Elwynn", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Lee Brown (Wald von Elwynn) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1429, 44.9, 63.4 },
+    { 1, "A", "Angeln an Winters Schwelle", "Berdun Cliffbrew", "Azshara", "Lvl 45, nach „Zuhause auf dem Land“: 10 Roher Winterkalmar angeln und abgeben.", 1447, 12.6, 77.4, true },
+    { 1, "A", "Der tödlichste Fang", "Berdun Cliffbrew", "Azshara", "Lvl 50, nach „Angeln an Winters Schwelle“: 1 Mammuthaisteak abgeben.", 1447, 12.6, 77.4, true },
     { 1, "H", "Grundlagen des Zeltens: Angeln", "Brakk", "Durotar", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Lau'Tiki (Durotar) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1411, 52.0, 47.3 },
+    { 1, "H", "Angeln an Winters Schwelle", "Kurll", "Azshara", "Lvl 45, nach „Zuhause auf dem Land“: 10 Roher Winterkalmar angeln und abgeben.", 1447, 21.8, 52.1, true },
+    { 1, "H", "Der tödlichste Fang", "Kurll", "Azshara", "Lvl 50, nach „Angeln an Winters Schwelle“: 1 Mammuthaisteak abgeben.", 1447, 21.8, 52.1, true },
     { 30, "A", "Elektropeller", "Wizbang Cranktoggle", "Dunkelküste", "Lvl 10: Benötigt/abzugeben: Elektropeller.", 1439, 37.0, 44.1 },
     { 30, "A", "Klemm-Muffen", "Wizbang Cranktoggle", "Dunkelküste", "Lvl 10: Benötigt/abzugeben: Klemm-Muffen.", 1439, 37.0, 44.1 },
     { 175, "A", "Könnte ich einen Flugzettel für den Angelwettbewerb bekommen?", "Barrus", "Eisenschmiede", "Lvl 35.", 1455, 28.2, 75.0 },
@@ -173,6 +179,7 @@ end
 -- zeigt Quests, die bald (ab Skill-25) bis lange nach Erreichen (Skill+100, Artisan-Quests immer) relevant sind
 local function relevant(e, rank, fac)
   if e[2] ~= "B" and e[2] ~= fac then return false end
+  if e[10] then return true end   -- Quest mit Stufen- statt Skillgrenze: immer zeigen
   if rank < e[1] - 25 then return false end
   return rank <= e[1] + 100 or e[1] >= 200
 end

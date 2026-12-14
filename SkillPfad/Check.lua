@@ -16,6 +16,9 @@ function ns.Check()
   -- Ladefehler
   local errs = SkillPfadDB and SkillPfadDB.errors or {}
   add(#errs == 0 and ok("keine Ladefehler") or bad(#errs .. " Ladefehler (/spdiag zeigt sie)"))
+  local rerr = ns.runErrors or {}
+  add(#rerr == 0 and ok("keine Laufzeitfehler in dieser Sitzung")
+    or bad(#rerr .. " Laufzeitfehler (/sp fehler zeigt sie zum Kopieren)"))
 
   -- Daten
   local np, nq, nl, nla = 0, 0, 0, 0

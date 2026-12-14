@@ -187,7 +187,7 @@ ns.plans.alchemie = {
     S(160, 195, "Manatrank", KELP, 38, KINGS, 38), S(195, 205, "Elixier der Beweglichkeit", KELP, 10, GOLDT, 10),
     S(205, 225, "Großer Manatrank", KHAD, 20, GOLDT, 20), S(225, 226, "Stein der Weisen", IR, 4, LOTUS, 4, FIREB, 4),
     S(226, 240, "Großer Manatrank", KHAD, 20, GOLDT, 20), S(240, 260, "Trunk der Untotenentdeckung", ARTH, 23),
-    S(260, 270, "Überragender Manatrank", SUN, 20, BLIND, 20), S(270, 300, "Erheblicher verfärbter Heiltrank", PLAGUE, 31, MURLOC, 31),
+    S(260, 270, "Überragender Manatrank", SUN, 10, BLIND, 10), S(270, 300, "Erheblicher verfärbter Heiltrank", PLAGUE, 31, MURLOC, 31),
   } },
   { id = "profs", name = "wow-professions (Forever-Beta)", note = "Ab Skill 225 ungetestet; letzte 10 Punkte nicht final.", steps = {
     S(1, 10, "Geringes Arkanelixier", PEACE, 9), S(10, 55, "Elixier der schwachen Verteidigung", SILVER, 45, PEACE, 45),
@@ -196,8 +196,8 @@ ns.plans.alchemie = {
     S(130, 150, "Geringer Manatrank", MAGE, 20, KELP, 20), S(150, 165, "Geringer Manatrank", MAGE, 22, KELP, 22),
     S(165, 195, "Manatrank", KELP, 36, KINGS, 36), S(195, 225, "Naturschutztrank", LIFE, 36, KELP, 36),
     S(225, 230, "Naturschutztrank", LIFE, 12, KELP, 12), S(230, 240, "Großer Manatrank", KHAD, 20, GOLDT, 20),
-    S(240, 265, "Trunk der Untotenentdeckung", ARTH, 35), S(265, 275, "Überragender Manatrank", SUN, 20, BLIND, 20),
-    S(275, 290, "Überragender Manatrank", SUN, 40, BLIND, 40), S(290, 300, "Erheblicher Trank der Raserei", PLAGUE, 51, BLIND, 34),
+    S(240, 265, "Trunk der Untotenentdeckung", ARTH, 35), S(265, 275, "Überragender Manatrank", SUN, 10, BLIND, 10),
+    S(275, 290, "Überragender Manatrank", SUN, 20, BLIND, 20), S(290, 300, "Erheblicher Trank der Raserei", PLAGUE, 34, BLIND, 34),
   } },
 }
 

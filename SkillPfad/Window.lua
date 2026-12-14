@@ -476,6 +476,7 @@ local function showTab(key)
   if key ~= "opt" then lookPage = false end
   if ns.tabRefresh[key] then ns.tabRefresh[key]() end
   render()
+  if key ~= "opt" and ns.MiniFocus then pcall(ns.MiniFocus, key) end   -- Mini-Fenster zeigt den gewaehlten Beruf
 end
 
 for _, k in ipairs(ns.order) do keys[#keys + 1] = k end
@@ -517,6 +518,7 @@ function ns.SetActions(tab, list)
   actions[tab] = list
   -- Knoepfe holen ihre Funktion beim Klick aus actions, bei gleichem Inhalt reicht das Ersetzen der Liste
   if not same and f:IsShown() and current == tab then render() end
+  if not same and ns.MiniChanged then pcall(ns.MiniChanged, tab) end
 end
 
 function ns.SetLines(tab, l)
@@ -525,7 +527,31 @@ function ns.SetLines(tab, l)
   lineSig[tab] = sig
   lines[tab] = l
   if not same and f:IsShown() and current == tab then render() end
+  if not same and ns.MiniChanged then pcall(ns.MiniChanged, tab) end
 end
+
+-- Fuer Mini-Fenster und Fehlerbericht: Inhalt der Jetzt-Karte und die Wegpunkt-Knoepfe eines Berufs
+function ns.NowLines(tab)
+  local out, inNow = {}, false
+  for _, l in ipairs(lines[tab] or {}) do
+    if l:sub(1, 2) == "##" then
+      if inNow then break end
+      inNow = l:sub(1, 6) == "##now|"
+    elseif inNow then
+      if l == " " then break end
+      out[#out + 1] = l
+    end
+  end
+  if #out == 0 then   -- ohne Jetzt-Karte (z.B. Berufsfenster nie geoeffnet): die ersten Zeilen
+    for _, l in ipairs(lines[tab] or {}) do
+      if l:sub(1, 2) == "##" or (#out > 0 and l == " ") then break end
+      if l ~= " " then out[#out + 1] = l end
+      if #out >= 4 then break end
+    end
+  end
+  return out
+end
+function ns.ActionsOf(tab) return actions[tab] or {} end
 
 function ns.PlaceWindow()
   f:ClearAllPoints()
@@ -619,6 +645,9 @@ check("Lock",  "Fenster sperren (nicht verschiebbar)", "locked", 0, -78)
 check("Mini",  "Knopf an der Minimap anzeigen", "minimapShow", 0, -106,
   function() if ns.UpdateMinimapButton then ns.UpdateMinimapButton() end end)
 check("Way",   "Wegpunkte per TomTom-Befehl /way setzen (falls sie falsch sitzen)", "wayMode", 0, -134)
+check("Compact", "Mini-Fenster anzeigen (/sp mini)", "miniShow", COL2, -432,
+  function() if ns.UpdateMini then ns.UpdateMini() end end)
+button("Fehler melden …", COL2, -462, 240, function() if ns.ShowReport then ns.ShowReport() end end)
 
 -- Linke Spalte: Fenster und Inhalt
 head("Fenster und Inhalt", 0, -182, 320)
@@ -743,7 +772,7 @@ local function updatePreview()
   pv:SetBackdropBorderColor(1, 0.82, 0, 1)
   pvTitle:SetFontObject(HEAD); pvText:SetFontObject(BODY)
   pvText:SetText(ns.fmt("%s%s|r herstellen", "|cffff8040", "Leichtes Rüstungsset") ..
-    "\n|cff00ff00Leichtes Leder: 1/1|r   |cffff4040Grober Faden: 0/1|r\n|cff999999Fehlt: Grober Faden -> Händler|r")
+    "\n" .. (ns.OKI or "") .. "|cff00ff00Leichtes Leder: 1/1|r   " .. (ns.MISSI or "") .. "|cffff4040Grober Faden: 0/1|r\n|cff999999Fehlt: Grober Faden -> Händler|r")
   pv:SetHeight(pvTitle:GetStringHeight() + pvText:GetStringHeight() + 26)
 end
 

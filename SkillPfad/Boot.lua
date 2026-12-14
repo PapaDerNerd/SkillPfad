@@ -40,6 +40,16 @@ SlashCmdList["SKILLPFADDIAG"] = function()
   for i, e in ipairs(errs) do ns.print(i, e:sub(1, 600)) end
 end
 
+-- Laufzeitfehler (abgefangen per pcall) fuer "Fehler melden" und /sp check sammeln (nur diese Sitzung)
+ns.runErrors = {}
+function ns.LogError(where, err)
+  local e = tostring(where) .. ": " .. tostring(err):sub(1, 200)
+  local t = ns.runErrors
+  for _, x in ipairs(t) do if x == e then return end end
+  t[#t + 1] = e
+  if #t > 10 then table.remove(t, 1) end
+end
+
 -- Ereignisse nur anmelden, wenn der Client sie kennt (sonst Fehlermeldung)
 function ns.Reg(frame, name)
   if C_EventUtils and C_EventUtils.IsEventValid then

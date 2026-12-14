@@ -148,6 +148,7 @@ local function scan()
   end
   local r = { pcall(scanModern) }
   if not r[1] then
+    if ns.LogError then ns.LogError("Scan", r[2]) end
     if not scanErrShown then
       scanErrShown = true
       ns.print("|cffff4040SkillPfad Scanfehler:|r " .. tostring(r[2]))
@@ -169,12 +170,15 @@ end
 local pending, wantOpen = false, false
 
 -- Materialien eines Rezepts in einer Zeile (vorhanden grün, fehlend rot); fehlende mit Fundort in srcs (ohne Doppelte)
+-- Haken/Kreuz zusaetzlich zur Farbe (Farbsehschwaeche, kleine Bildschirme)
+local OKI, MISSI = "|TInterface\\RaidFrame\\ReadyCheck-Ready:0|t", "|TInterface\\RaidFrame\\ReadyCheck-NotReady:0|t"
+ns.OKI, ns.MISSI = OKI, MISSI
 local function matLine(r, srcs, seen)
   local chips = {}
   for _, m in ipairs(r.reag) do
     local rn, rc, have = m[1], m[2], m[3]
     local c = (have >= rc) and "|cff00ff00" or "|cffff4040"
-    chips[#chips + 1] = ns.fmt("%s%s: %d/%d|r", c, rn, have, rc)
+    chips[#chips + 1] = ((have >= rc) and OKI or MISSI) .. ns.fmt("%s%s: %d/%d|r", c, rn, have, rc)
     if have < rc and not seen[rn] then
       seen[rn] = true
       local src = ns.SourceOf(m[4])
@@ -273,6 +277,7 @@ local lastBuildErr = 0
 local function build(key, ...)
   local ok, err = pcall(buildRaw, key, ...)
   if ok then return end
+  if ns.LogError then ns.LogError("Anzeige " .. tostring(key), err) end
   if ns.C().cache then ns.C().cache[key] = nil end   -- verdaechtigen Cache verwerfen
   if GetTime() - lastBuildErr > 30 then
     lastBuildErr = GetTime()
@@ -300,11 +305,13 @@ local function refreshRaw()
   cc0.cache = cc0.cache or {}
   cc0.cache[key] = { rank = rank, maxRank = maxRank, list = c }
   build(key, rank, maxRank, list, usePrice, nil)
+  if ns.MiniFocus then pcall(ns.MiniFocus, key) end   -- Mini-Fenster folgt dem offenen Beruf
 end
 
 local lastScanErr = 0
 local function refresh()
   local ok, err = pcall(refreshRaw)
+  if not ok and ns.LogError then ns.LogError("Scan", err) end
   if not ok and GetTime() - lastScanErr > 30 then
     lastScanErr = GetTime()
     ns.print("|cffff4040SkillPfad:|r Scan fehlgeschlagen (" .. tostring(err):sub(1, 160) .. ")")
@@ -440,6 +447,7 @@ local function handle(msg, default)
     ns.print("  /sp weg <Material oder Lehrer> – Wegpunkt setzen (/sp weg gunst: Händlergunst-Lager);  /sp weg aus – Wegpunkte löschen")
     ns.print("  /sp route <Beruf> – Route wechseln;  /sp preis – Sortierung umschalten (AH-Preise / Farm-Aufwand)")
     ns.print("  /sp lang de | en | auto – Sprache;  /sp reset – Fensterposition zurücksetzen")
+    ns.print("  /sp mini – Mini-Fenster ein/aus;  /sp fehler – Fehlerbericht zum Kopieren (für GitHub)")
     ns.print("  /sp check – Selbsttest;  /spdiag – Ladefehler;  /sp mapcheck – Karten-IDs prüfen")
   elseif msg == "api" then
     local function has(n) return (_G[n] ~= nil) and "ja" or "NEIN" end
@@ -479,6 +487,8 @@ local function handle(msg, default)
     ns.Refresh()
   elseif msg == "weg" or msg:match("^weg%s") then ns.WegCommand(msg:sub(4))
   elseif msg == "mapcheck" then ns.MapCheck()
+  elseif msg == "mini" then if ns.ToggleMini then ns.ToggleMini() end
+  elseif msg == "fehler" or msg == "bug" or msg == "report" then if ns.ShowReport then ns.ShowReport() end
   elseif msg == "check" or msg == "test" then ns.Check()
   elseif ns.alias[msg] then ns.OpenWindow(ns.alias[msg])
   elseif msg == "route" or msg:match("^route%s") then
