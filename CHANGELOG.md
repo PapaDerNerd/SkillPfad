@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.13.0
+- Neu: **Mini-Fenster** (`/sp mini` oder Optionen → „Mini-Fenster anzeigen“): kleiner, verschiebbarer Begleiter mit nächstem Rezept, Material, was fehlt, und dem passenden Weg-Knopf. Folgt dem offenen Beruf bzw. dem gewählten Reiter; Buch-Symbol öffnet das große Fenster.
+- Neu: **Fehler melden** (`/sp fehler` oder Optionen): stellt Version, Client, Beruf, Skill, Route, Jetzt-Karte, Addons und gesammelte Fehler als markierten Text zusammen (Strg+C, dann als GitHub-Issue einfügen). `/sp check` zeigt jetzt auch abgefangene Laufzeitfehler.
+- Material zeigt zusätzlich zur Farbe ein Häkchen bzw. Kreuz (vorhanden/fehlt).
+- Bergbau: Hinweis zu „Der spektrale Kelch“ (ab Skill 230, Schwarzfelstiefen; schaltet Dunkeleisen-Schmelzen frei).
+- Neue Berufsquests aus QuestieDB 1.1.14: „Angeln an Winters Schwelle“ und „Der tödlichste Fang“ (Angeln, Azshara, beide Fraktionen, ab Stufe 45/50), „Reparieren geht über Studieren“ (Ingenieurskunst 225, Allianz, Hyjal), „Zurück an die Arbeit“ (Schmiedekunst 225, Allianz, Hyjal).
+- Alchemie (Hotfix vom 11.12., weniger Kräuter): Überragender Manatrank braucht nur noch 1 Sonnengras + 1 Blindkraut, Erheblicher Trank der Raserei 2 Pestblüte; Mengen in beiden Routen angepasst.
+- Händlergunst: deutsche Namen der neuen Quests „Ihr seid eingestellt!“ und „Speziallieferungen“.
+- Neu im Repo: `tools/check_data.py` gleicht Berufsquests, Händler/Lehrer, Item- und Karten-IDs mit QuestieDB ab und meldet neue Berufsquests.
+- Geprüft: QuestieDB 1.1.14 (alle 142 Berufsquests und 389 Händler/Lehrer stimmen), Questie 12.20.0, WoW-Client 1.60.1.71346, Hotfixes bis 11.12.
+- New: **mini window** (`/sp mini` or options): small movable companion with next recipe, materials, what is missing and the matching waypoint button.
+- New: **report a bug** (`/sp fehler` or options): selected text with version, client, profession, skill, route, Now card, addons and collected errors to paste into a GitHub issue. `/sp check` now also shows caught runtime errors.
+- Materials show a check mark or cross in addition to the colour.
+- Mining: hint for "The Spectral Chalice" (skill 230, Blackrock Depths; unlocks Dark Iron smelting).
+- New profession quests from QuestieDB 1.1.14: "Winter Frontier Fishery" and "Deadliest Catch" (Fishing, Azshara), "Itching for a Fixing" (Engineering 225, Alliance, Hyjal), "Back to the Grind" (Blacksmithing 225, Alliance, Hyjal).
+- Alchemy (Dec 11 hotfix, fewer herbs): Superior Mana Potion now 1 Sungrass + 1 Blindweed, Major Frenzy Potion 2 Plaguebloom; route amounts updated.
+- New in the repo: `tools/check_data.py` checks quests, vendors/trainers, item and map IDs against QuestieDB.
+
 ## 1.12.10
 - Händlergunst-Ruf (Hotfix vom 8.12.): Handwerksverfügungen geben jetzt 175/225/300 Ruf (Geselle, Experte ab Stufe 20, Artisan ab Stufe 35) und zählen nur noch einmal statt täglich. Neu erwähnt: die einmaligen Quests „You're Hired!“ (3000 Ruf, 25 Gunst) und „Special Deliveries“ (4000 Ruf, 30 Gunst) im Händlergunst-Lager (deutsche Namen noch nicht in QuestieDB).
 - Geprüft: WoW-Client 1.60.1.71346 (Interface weiter 16001), QuestieDB 1.1.13 (Rassen-/Klassen-Voraussetzungen aller 136 Berufsquests stimmen), Questie 12.19.1, Auctionator 359, Hotfixes bis 9.12.

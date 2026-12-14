@@ -4,11 +4,15 @@
 
 **Profession guide for WoW Forever (Classic ruleset).** For all 12 professions SkillPfad shows the best path from 1 to 300: which recipe to craft next, the materials needed, where to get them, their auction house price, and optionally sets TomTom waypoints. The UI is available in **English and German** (chosen by client language, switch with `/sp lang de|en|auto`).
 
-![Leatherworking: "Now", alternatives and collapsible sections](docs/images/leder-guide.jpg)
+![Cooking: "Now", alternatives and collapsible sections](docs/images/leder-guide.jpg)
 
 | Planning & the whole path | Options | Customize look |
 |---|---|---|
 | ![Planning and phase bar](docs/images/weg-planung.jpg) | ![Options](docs/images/optionen.jpg) | ![Customize look](docs/images/optik.jpg) |
+
+| Mini window | Report a bug |
+|---|---|
+| ![Mini window](docs/images/mini.jpg) | ![Report a bug](docs/images/fehler-melden.jpg) |
 
 ## Features
 
@@ -22,6 +26,8 @@
 - **Customizable:** window size via the resize grip, font size, line spacing, color scheme, text color and opacity (Options → "Customize look …").
 - Several routes per profession with cost comparison; gatherer/crafter pairings.
 - Recommendations stay visible without the profession window (last known state), plus an "open profession" button.
+- **Mini window** (`/sp mini`): small companion with the next recipe, materials (✓/✗) and a waypoint button.
+- **Report a bug** (`/sp fehler` or options): copyable report with version, profession, skill, route and errors for a GitHub issue.
 - Switch professions on/off. Self-test with `/sp check`. Command overview with `/sp help` (slash keywords are German, e.g. `/sp leder`).
 
 ## Installation
@@ -34,11 +40,15 @@ Or manually:
 2. Copy the `SkillPfad` folder to `…/_forever_/Interface/AddOns/`.
 3. Start the game or `/reload`. Optional: TomTom, Auctionator.
 
-Commands: `/sp`, `/sp <profession>`, `/sp einst` (options), `/sp route`, `/sp scan`, `/sp preis`, `/sp weg`, `/sp mapcheck`, `/sp check`.
+Commands: `/sp`, `/sp <profession>`, `/sp einst` (options), `/sp route`, `/sp scan`, `/sp preis`, `/sp weg`, `/sp mapcheck`, `/sp mini`, `/sp fehler`, `/sp check`.
+
+## Data check
+
+`python tools/check_data.py "<WoW>/_forever_/Interface/AddOns/QuestieDB"` checks profession quests, vendors/trainers, item and map IDs against QuestieDB and lists new profession quests.
 
 ## Status
 
-New addon. Verified in a mock environment but **not yet fully tested in game**. Some phases beyond skill 225 use unverified sources; some item or map IDs may be wrong. Please open an [issue](../../issues) with the output of `/sp check`.
+New addon. Verified in a mock environment but **not yet fully tested in game**. Some phases beyond skill 225 use unverified sources; some item or map IDs may be wrong. Please open an [issue](../../issues) with the output of `/sp check` or `/sp fehler`.
 
 ## License
 

@@ -4,11 +4,15 @@
 
 **Berufs-Guide für WoW Forever (Classic-Regelwerk).** SkillPfad zeigt dir für alle 12 Berufe den besten Weg von 1 bis 300: welches Rezept du als Nächstes herstellst, welches Material du brauchst, wo du es bekommst, was es im Auktionshaus kostet – und setzt auf Wunsch TomTom-Wegpunkte.
 
-![Lederverarbeitung: "Jetzt", Alternativen und einklappbare Abschnitte](docs/images/leder-guide.jpg)
+![Kochen: „Jetzt“, Alternativen und einklappbare Abschnitte](docs/images/leder-guide.jpg)
 
 | Planung & der ganze Weg | Optionen | Optik anpassen |
 |---|---|---|
 | ![Planung und Phasenbalken](docs/images/weg-planung.jpg) | ![Optionen](docs/images/optionen.jpg) | ![Optik anpassen](docs/images/optik.jpg) |
+
+| Mini-Fenster | Fehler melden |
+|---|---|
+| ![Mini-Fenster](docs/images/mini.jpg) | ![Fehler melden](docs/images/fehler-melden.jpg) |
 
 ## Funktionen
 
@@ -23,6 +27,8 @@
 - **Anpassbar:** Fenstergröße per Ziehgriff, Schriftgröße, Zeilenabstand, Farbschema, Textfarbe und Deckkraft (Optionen → „Optik anpassen …“).
 - **Berufe ein-/ausschalten**, wenn du nicht alles skillst.
 - **Empfehlungen auch ohne offenes Berufsfenster** (letzter Stand) und Knopf „Beruf öffnen“.
+- **Mini-Fenster** (`/sp mini`): kleiner Begleiter mit nächstem Rezept, Material (✓/✗) und Weg-Knopf, verschiebbar.
+- **Fehler melden** (`/sp fehler` oder Optionen): Bericht mit Version, Beruf, Skill, Route und Fehlern zum Kopieren für ein GitHub-Issue.
 - **Deutsch und Englisch:** automatisch nach Client-Sprache, umschaltbar mit `/sp lang de|en|auto`.
 - **Selbsttest** mit `/sp check`, Befehlsübersicht mit `/sp help`.
 
@@ -50,7 +56,13 @@ Ausführliche Hilfe: [docs/ANLEITUNG.md](docs/ANLEITUNG.md).
 | `/sp preis` | Sortierung nach AH-Preis ↔ Farm-Aufwand |
 | `/sp weg …` | Wegpunkt per Befehl setzen |
 | `/sp mapcheck` | Karten-IDs prüfen |
+| `/sp mini` | Mini-Fenster ein/aus |
+| `/sp fehler` | Fehlerbericht zum Kopieren (GitHub-Issue) |
 | `/sp check` | Selbsttest (Version, Daten, TomTom, Auctionator, …) |
+
+## Datenprüfung
+
+`python tools/check_data.py "<WoW>/_forever_/Interface/AddOns/QuestieDB"` gleicht Berufsquests, Händler/Lehrer, Item- und Karten-IDs mit QuestieDB ab und meldet neue Berufsquests.
 
 ## Status
 
