@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.1
+- Kräuterkunde und Alchemie: Hinweis zum Hotfix vom 17.12. – Kräutervorkommen geben im Schnitt doppelt so viele Kräuter (nicht bei knappen oder zonen-/questgebundenen Kräutern), hochstufige Kräuter mit 1–3 % Chance zusätzlich einen Schwarzen Lotus.
+- Geprüft: QuestieDB 1.1.15 (alle 142 Berufsquests und 389 Händler/Lehrer stimmen, keine neuen Berufsquests), Questie 12.21.0, WaypointUI 1.7.7, WoW-Client 1.60.1.71542, Hotfixes bis 17.12. Die übrigen Berufs-Hotfixes (acht Kochrezepte nicht mehr beim Aufheben gebunden, eine Verzauberkunst-Formel und ein Schneiderei-Muster) betreffen keine Rezepte aus dem Skillweg.
+- Herbalism and Alchemy: hint for the Dec 17 hotfix – herb nodes yield twice as many herbs on average (not for scarce or zone-/quest-specific herbs), high-level herbs have a 1–3% chance to also yield a Black Lotus.
+- Checked against QuestieDB 1.1.15 (all 142 profession quests and 389 vendors/trainers match, no new profession quests), Questie 12.21.0, WaypointUI 1.7.7, WoW client 1.60.1.71542, hotfixes up to Dec 17. The other profession hotfixes (cooking recipes no longer Bind-on-Pickup, Formula: Enchant Bracer – Agility, Pattern: Pants of Conviction) do not affect recipes on the skill path.
+
 ## 1.13.0
 - Neu: **Mini-Fenster** (`/sp mini` oder Optionen → „Mini-Fenster anzeigen“): kleiner, verschiebbarer Begleiter mit nächstem Rezept, Material, was fehlt, und dem passenden Weg-Knopf. Folgt dem offenen Beruf bzw. dem gewählten Reiter; Buch-Symbol öffnet das große Fenster.
 - Neu: **Fehler melden** (`/sp fehler` oder Optionen): stellt Version, Client, Beruf, Skill, Route, Jetzt-Karte, Addons und gesammelte Fehler als markierten Text zusammen (Strg+C, dann als GitHub-Issue einfügen). `/sp check` zeigt jetzt auch abgefangene Laufzeitfehler.
@@ -9,7 +15,7 @@
 - Alchemie (Hotfix vom 11.12., weniger Kräuter): Überragender Manatrank braucht nur noch 1 Sonnengras + 1 Blindkraut, Erheblicher Trank der Raserei 2 Pestblüte; Mengen in beiden Routen angepasst.
 - Händlergunst: deutsche Namen der neuen Quests „Ihr seid eingestellt!“ und „Speziallieferungen“.
 - Neu im Repo: `tools/check_data.py` gleicht Berufsquests, Händler/Lehrer, Item- und Karten-IDs mit QuestieDB ab und meldet neue Berufsquests.
-- Geprüft: QuestieDB 1.1.14 (alle 142 Berufsquests und 389 Händler/Lehrer stimmen), Questie 12.20.0, WoW-Client 1.60.1.71346, Hotfixes bis 11.12.
+- Geprüft: QuestieDB 1.1.14 (alle 142 Berufsquests und 389 Händler/Lehrer stimmen), Questie 12.20.0, WoW-Client 1.60.1.71427, Hotfixes bis 11.12.
 - New: **mini window** (`/sp mini` or options): small movable companion with next recipe, materials, what is missing and the matching waypoint button.
 - New: **report a bug** (`/sp fehler` or options): selected text with version, client, profession, skill, route, Now card, addons and collected errors to paste into a GitHub issue. `/sp check` now also shows caught runtime errors.
 - Materials show a check mark or cross in addition to the colour.
