@@ -118,6 +118,7 @@ ns.defs = {
     },
     hints = {
       { 1,   300, "Heiltränke stellt in Forever die Erste Hilfe her, nicht mehr die Alchemie." },
+      { 1,   300, "Hotfix 17.12.: Kräutervorkommen geben im Schnitt doppelt so viele Kräuter, selbst sammeln lohnt sich mehr als der Kauf im AH." },
       { 50,  75,  "Geselle: Skill 50, Lvl 10, Lehrer in jeder Hauptstadt." },
       { 125, 150, "Experte: Skill 125, Lvl 20, Lehrer in Undercity." },
       { 200, 225, "Artisan: Skill 200, Lvl 35, Lehrer in Stonard (Sümpfe des Elends)." },
@@ -253,6 +254,7 @@ ns.defs = {
     hints = {
       { 1,   75,  "Lehrer: Mishiki in Sen'jin; Zor'la im Tal der Prüfungen nur bis 75, danach Jandi in Orgrimmar." },
       { 1,   300, "Kräuter finden ist standardmäßig aus: in den Berufseinstellungen einschalten und nach jedem Tod neu aktivieren." },
+      { 1,   300, "Hotfix 17.12.: Ein Kräutervorkommen gibt im Schnitt doppelt so viele Kräuter wie vorher (nicht bei knappen oder zonen- bzw. questgebundenen Kräutern). Hochstufige Kräuter geben mit 1–3 % Chance zusätzlich einen Schwarzen Lotus." },
       { 50,  75,  "Geselle: Skill 50 beim Lehrer in der Hauptstadt." },
       { 125, 150, "Experte: Skill 125." },
       { 200, 225, "Artisan: Skill 200. Vor Tanaris oder der Sengenden Schlucht lernen, dort gibt es keinen Lehrer." },
