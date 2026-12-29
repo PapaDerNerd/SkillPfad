@@ -386,6 +386,7 @@ ns.Reg(ev, "TRADE_SKILL_CLOSE")
 ns.Reg(ev, "TRADE_SKILL_LIST_UPDATE")
 ns.Reg(ev, "TRADE_SKILL_DATA_SOURCE_CHANGED")
 ns.Reg(ev, "SKILL_LINES_CHANGED")
+ns.Reg(ev, "ZONE_CHANGED_NEW_AREA")   -- naechste Haendler neu bestimmen
 -- Der Client kennt evtl. nicht alle Klassik-Ereignisse: Fenster zusaetzlich per Abfrage beobachten
 -- Oeffnen/Schliessen wird alle 0,7 s geprueft, neu gescannt nur etwa alle 3 s (Ereignisse loesen sofort aus)
 local wasOpen, tick = false, 0
@@ -414,6 +415,15 @@ ev:SetScript("OnEvent", function(_, e)
   elseif e == "TRADE_SKILL_CLOSE" then
     wantOpen = false
     if ns.autoOpened and ns.WindowShown() then ns.CloseWindow() end
+    return
+  elseif e == "ZONE_CHANGED_NEW_AREA" then
+    C_Timer.After(1, function()
+      if openKey() then queue(); return end
+      if ns.WindowShown() or SkillPfadDB.miniShow then
+        local t = ns.CurrentTab and ns.CurrentTab()
+        if t and ns.tabRefresh[t] then pcall(ns.tabRefresh[t]) end
+      end
+    end)
     return
   elseif e == "BAG_UPDATE_DELAYED" then
     if not ns.WindowShown() then return end

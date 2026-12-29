@@ -84,15 +84,55 @@ local function trainerLoc(name)
   return ns.trainer and ns.trainer[name]
 end
 
--- Alle bekannten Orte zu einem Item (Haendler und Vorkommen)
+-- Entfernung: Spielerposition und Orte in Weltkoordinaten (nur gleicher Kontinent vergleichbar)
+local function playerWorld()
+  if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition and C_Map.GetWorldPosFromMapPos) then return end
+  local m = C_Map.GetBestMapForUnit("player"); if not m then return end
+  local p = C_Map.GetPlayerMapPosition(m, "player"); if not p then return end
+  local ok, cont, w = pcall(C_Map.GetWorldPosFromMapPos, m, p)
+  if ok and cont and w then return cont, w end
+end
+local function locDist(loc, pc, pw)
+  if not CreateVector2D then return end
+  local ok, cont, w = pcall(C_Map.GetWorldPosFromMapPos, loc[1], CreateVector2D(loc[2] / 100, loc[3] / 100))
+  if not ok or not cont or cont ~= pc or not w then return end
+  local dx, dy = w.x - pw.x, w.y - pw.y
+  return dx * dx + dy * dy
+end
+-- Orte nach Entfernung zum Spieler; ohne Position (oder anderer Kontinent) bleibt die Reihenfolge der Daten.
+-- kind = "H": nur Haendler. Zweiter Rueckgabewert: Anzahl Orte auf dem eigenen Kontinent.
+function ns.SortedLocs(list, kind)
+  local tmp = {}
+  for i, l in ipairs(list or {}) do if not kind or l[5] == kind then tmp[#tmp + 1] = { l = l, i = i } end end
+  local pc, pw = playerWorld()
+  local near = 0
+  if pc then
+    for _, e in ipairs(tmp) do e.d = locDist(e.l, pc, pw); if e.d then near = near + 1 end end
+  end
+  table.sort(tmp, function(a, b)
+    if a.d and b.d then return a.d < b.d end
+    if a.d or b.d then return a.d ~= nil end
+    return a.i < b.i
+  end)
+  local out = {}
+  for k, e in ipairs(tmp) do out[k] = e.l end
+  return out, near
+end
+
+-- Bekannte Orte zu einem Item (Haendler und Vorkommen): die naechsten, damit TomTom nicht mit Dutzenden Punkten voll laeuft
+local MAXWAY = 6
 function ns.GoToItem(id)
   local list = ns.LocFor(id)
   if not list or #list == 0 then say("Zu diesem Material kenne ich keinen Ort."); return end
+  local sorted, near = ns.SortedLocs(list)
+  local cnt = math.min(MAXWAY, near > 0 and near or #sorted)
+  local pick = {}
+  for i = 1, cnt do pick[i] = sorted[i] end
   ns.ClearWaypoints()
   local n = 0
-  for i, l in ipairs(list) do if setOne(l, i == 1) then n = n + 1 end end
+  for i, l in ipairs(pick) do if setOne(l, i == 1) then n = n + 1 end end
   if n > 1 and TomTom and TomTom.SetClosestWaypoint then pcall(TomTom.SetClosestWaypoint, TomTom) end
-  report(list, n)
+  report(pick, n)
 end
 
 -- Ein einzelner Ort, z.B. ein Lehrer

@@ -316,6 +316,22 @@ function ns.SourceOf(id)
   if not id then return nil end
   local m = ns.mat and ns.mat[id]
   local s = m and m[2] ~= "" and m[2] or nil
+  -- Haendler aus den Ortsdaten der eigenen Fraktion, die naechsten zuerst (Vorkommen-Text bleibt)
+  local list = s and ns.LocFor and ns.LocFor(id)
+  if list and ns.SortedLocs then
+    local v = ns.SortedLocs(list, "H")
+    if #v > 0 then
+      local names = {}
+      for i = 1, math.min(2, #v) do names[i] = v[i][4] end
+      local txt = "Händler: " .. table.concat(names, ", ")
+      if #v > 2 then txt = txt .. string.format(" (+%d weitere Händler)", #v - 2) end
+      local rest = {}
+      for part in (s .. " | "):gmatch("(.-) | ") do
+        if part ~= "" and not part:find("^Händler:") then rest[#rest + 1] = part end
+      end
+      s = txt .. (#rest > 0 and (" | " .. table.concat(rest, " | ")) or "")
+    end
+  end
   if extra[id] then s = extra[id] .. (s and (" | " .. s) or "") end
   return s
 end
