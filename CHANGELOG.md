@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.13.2
+- Händler: Für alle Händlerwaren stehen jetzt alle Händler der eigenen Fraktion aus QuestieDB in den Daten (vorher meist nur zwei, z. B. bei Salz nur Orgrimmar und Durotar). Horde und Allianz zusammen rund 3.500 Händlerorte mehr.
+- „Fehlt: …“ zeigt die zwei nächsten Händler zu deinem Standort und wie viele es noch gibt; beim Zonenwechsel wird neu sortiert. Allianz-Spieler sehen jetzt Allianz-Händler (vorher standen dort Horde-Namen).
+- Weg-Knopf: setzt Wegpunkte zu den bis zu 6 nächsten Orten auf deinem Kontinent, TomTom führt zum nächsten.
+- Geprüft: QuestieDB 1.1.16 (alle 142 Berufsquests und 3.924 Händler-/Lehrerorte stimmen), Questie 12.22.0, WoW-Client 1.60.1.71542, Hotfixes bis 18.12.
+- Vendors: all vendor goods now list every vendor of your faction from QuestieDB (previously usually two, e.g. Salt only Orgrimmar and Durotar). About 3,500 more vendor locations for Horde and Alliance.
+- "Missing: …" shows the two vendors nearest to you and how many more there are; re-sorted when you change zones. Alliance players now see Alliance vendors (previously Horde names).
+- Route button: sets waypoints to the up to 6 nearest places on your continent, TomTom leads to the closest.
+- Checked against QuestieDB 1.1.16 (all 142 profession quests and 3,924 vendor/trainer locations match), Questie 12.22.0, WoW client 1.60.1.71542, hotfixes up to Dec 18.
+
 ## 1.13.1
 - Kräuterkunde und Alchemie: Hinweis zum Hotfix vom 17.12. – Kräutervorkommen geben im Schnitt doppelt so viele Kräuter (nicht bei knappen oder zonen-/questgebundenen Kräutern), hochstufige Kräuter mit 1–3 % Chance zusätzlich einen Schwarzen Lotus.
 - Geprüft: QuestieDB 1.1.15 (alle 142 Berufsquests und 389 Händler/Lehrer stimmen, keine neuen Berufsquests), Questie 12.21.0, WaypointUI 1.7.7, WoW-Client 1.60.1.71542, Hotfixes bis 17.12. Die übrigen Berufs-Hotfixes (acht Kochrezepte nicht mehr beim Aufheben gebunden, eine Verzauberkunst-Formel und ein Schneiderei-Muster) betreffen keine Rezepte aus dem Skillweg.
