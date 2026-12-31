@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.3
+- Mini-Fenster: mehrere Berufe gleichzeitig, untereinander mit je Jetzt-Karte und Weg-Knopf. Auswahl über das Zahnrad im Mini-Fenster, Rechtsklick, `/sp mini berufe` oder Optionen → „Mini: Berufe …“ (je Charakter). „Automatisch“ folgt wie bisher dem Beruf im großen Fenster.
+- Die Berufe im Mini-Fenster bleiben auch bei geschlossenem großen Fenster aktuell (Taschen, Zonenwechsel).
+- Mini window: several professions at once, stacked with their own "Now" card and route button. Choose them with the gear in the mini window, right-click, `/sp mini berufe` or Options → "Mini: professions …" (per character). "Automatic" follows the profession in the main window as before.
+- Professions in the mini window stay up to date while the main window is closed (bags, zone changes).
+
 ## 1.13.2
 - Händler: Für alle Händlerwaren stehen jetzt alle Händler der eigenen Fraktion aus QuestieDB in den Daten (vorher meist nur zwei, z. B. bei Salz nur Orgrimmar und Durotar). Horde und Allianz zusammen rund 3.500 Händlerorte mehr.
 - „Fehlt: …“ zeigt die zwei nächsten Händler zu deinem Standort und wie viele es noch gibt; beim Zonenwechsel wird neu sortiert. Allianz-Spieler sehen jetzt Allianz-Händler (vorher standen dort Horde-Namen).

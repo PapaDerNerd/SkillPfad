@@ -26,7 +26,7 @@
 - **Customizable:** window size via the resize grip, font size, line spacing, color scheme, text color and opacity (Options → "Customize look …").
 - Several routes per profession with cost comparison; gatherer/crafter pairings.
 - Recommendations stay visible without the profession window (last known state), plus an "open profession" button.
-- **Mini window** (`/sp mini`): small companion with the next recipe, materials (✓/✗) and a waypoint button.
+- **Mini window** (`/sp mini`): small companion with the next recipe, materials (✓/✗) and a waypoint button; can show several professions at once (gear or `/sp mini berufe`).
 - **Report a bug** (`/sp fehler` or options): copyable report with version, profession, skill, route and errors for a GitHub issue.
 - Switch professions on/off. Self-test with `/sp check`. Command overview with `/sp help` (slash keywords are German, e.g. `/sp leder`).
 

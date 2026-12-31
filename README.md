@@ -27,7 +27,7 @@
 - **Anpassbar:** Fenstergröße per Ziehgriff, Schriftgröße, Zeilenabstand, Farbschema, Textfarbe und Deckkraft (Optionen → „Optik anpassen …“).
 - **Berufe ein-/ausschalten**, wenn du nicht alles skillst.
 - **Empfehlungen auch ohne offenes Berufsfenster** (letzter Stand) und Knopf „Beruf öffnen“.
-- **Mini-Fenster** (`/sp mini`): kleiner Begleiter mit nächstem Rezept, Material (✓/✗) und Weg-Knopf, verschiebbar.
+- **Mini-Fenster** (`/sp mini`): kleiner Begleiter mit nächstem Rezept, Material (✓/✗) und Weg-Knopf, verschiebbar; zeigt auf Wunsch mehrere Berufe gleichzeitig (Zahnrad oder `/sp mini berufe`).
 - **Fehler melden** (`/sp fehler` oder Optionen): Bericht mit Version, Beruf, Skill, Route und Fehlern zum Kopieren für ein GitHub-Issue.
 - **Deutsch und Englisch:** automatisch nach Client-Sprache, umschaltbar mit `/sp lang de|en|auto`.
 - **Selbsttest** mit `/sp check`, Befehlsübersicht mit `/sp help`.
@@ -57,6 +57,7 @@ Ausführliche Hilfe: [docs/ANLEITUNG.md](docs/ANLEITUNG.md).
 | `/sp weg …` | Wegpunkt per Befehl setzen |
 | `/sp mapcheck` | Karten-IDs prüfen |
 | `/sp mini` | Mini-Fenster ein/aus |
+| `/sp mini berufe` | Berufe im Mini-Fenster wählen |
 | `/sp fehler` | Fehlerbericht zum Kopieren (GitHub-Issue) |
 | `/sp check` | Selbsttest (Version, Daten, TomTom, Auctionator, …) |
 
