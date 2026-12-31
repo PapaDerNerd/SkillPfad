@@ -647,7 +647,8 @@ check("Mini",  "Knopf an der Minimap anzeigen", "minimapShow", 0, -106,
 check("Way",   "Wegpunkte per TomTom-Befehl /way setzen (falls sie falsch sitzen)", "wayMode", 0, -134)
 check("Compact", "Mini-Fenster anzeigen (/sp mini)", "miniShow", COL2, -432,
   function() if ns.UpdateMini then ns.UpdateMini() end end)
-button("Fehler melden …", COL2, -462, 240, function() if ns.ShowReport then ns.ShowReport() end end)
+button("Mini: Berufe …", COL2, -462, 118, function() if ns.MiniPick then ns.MiniPick() end end)
+button("Fehler melden …", COL2 + 122, -462, 118, function() if ns.ShowReport then ns.ShowReport() end end)
 
 -- Linke Spalte: Fenster und Inhalt
 head("Fenster und Inhalt", 0, -182, 320)

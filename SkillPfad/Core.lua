@@ -409,6 +409,20 @@ if hooksecurefunc and TradeSkillFrame_SetSelection then
   hooksecurefunc("TradeSkillFrame_SetSelection", function() if openKey() then queue() end end)
 end
 local bagPending = false
+-- Sichtbare Berufe neu rechnen: Tab im grossen Fenster und alle Berufe im Mini-Fenster (ausser dem offenen Beruf, der neu gescannt wird)
+local function refreshVisible(skip)
+  local done = {}
+  if skip then done[skip] = true end
+  if ns.WindowShown() then
+    local t = ns.CurrentTab and ns.CurrentTab()
+    if t and not done[t] and ns.tabRefresh[t] then done[t] = true; pcall(ns.tabRefresh[t]) end
+  end
+  if SkillPfadDB.miniShow and ns.MiniKeys then
+    for _, k in ipairs(ns.MiniKeys()) do
+      if not done[k] and ns.tabRefresh[k] then done[k] = true; pcall(ns.tabRefresh[k]) end
+    end
+  end
+end
 ev:SetScript("OnEvent", function(_, e)
   if e == "TRADE_SKILL_SHOW" then
     wantOpen = true
@@ -418,27 +432,22 @@ ev:SetScript("OnEvent", function(_, e)
     return
   elseif e == "ZONE_CHANGED_NEW_AREA" then
     C_Timer.After(1, function()
-      if openKey() then queue(); return end
-      if ns.WindowShown() or SkillPfadDB.miniShow then
-        local t = ns.CurrentTab and ns.CurrentTab()
-        if t and ns.tabRefresh[t] then pcall(ns.tabRefresh[t]) end
-      end
+      if openKey() then queue() end
+      refreshVisible(openKey())
     end)
     return
   elseif e == "BAG_UPDATE_DELAYED" then
-    if not ns.WindowShown() then return end
-    if not openKey() then
-      -- Berufsfenster zu: Beutelmengen im sichtbaren Tab nachfuehren (gebremst)
+    if not (ns.WindowShown() or SkillPfadDB.miniShow) then return end
+    if not openKey() or SkillPfadDB.miniShow then
+      -- Beutelmengen im sichtbaren Tab und in den Berufen des Mini-Fensters nachfuehren (gebremst)
       if not bagPending then
         bagPending = true
         C_Timer.After(0.5, function()
           bagPending = false
-          if ns.WindowShown() and not openKey() then
-            local t = ns.CurrentTab and ns.CurrentTab()
-            if t and ns.tabRefresh[t] then pcall(ns.tabRefresh[t]) end
-          end
+          refreshVisible(openKey())
         end)
       end
+      if openKey() then queue() end
       return
     end
   end
@@ -457,7 +466,8 @@ local function handle(msg, default)
     ns.print("  /sp weg <Material oder Lehrer> – Wegpunkt setzen (/sp weg gunst: Händlergunst-Lager);  /sp weg aus – Wegpunkte löschen")
     ns.print("  /sp route <Beruf> – Route wechseln;  /sp preis – Sortierung umschalten (AH-Preise / Farm-Aufwand)")
     ns.print("  /sp lang de | en | auto – Sprache;  /sp reset – Fensterposition zurücksetzen")
-    ns.print("  /sp mini – Mini-Fenster ein/aus;  /sp fehler – Fehlerbericht zum Kopieren (für GitHub)")
+    ns.print("  /sp mini – Mini-Fenster ein/aus;  /sp mini berufe – Berufe im Mini-Fenster wählen")
+    ns.print("  /sp fehler – Fehlerbericht zum Kopieren (für GitHub)")
     ns.print("  /sp check – Selbsttest;  /spdiag – Ladefehler;  /sp mapcheck – Karten-IDs prüfen")
   elseif msg == "api" then
     local function has(n) return (_G[n] ~= nil) and "ja" or "NEIN" end
@@ -498,6 +508,7 @@ local function handle(msg, default)
   elseif msg == "weg" or msg:match("^weg%s") then ns.WegCommand(msg:sub(4))
   elseif msg == "mapcheck" then ns.MapCheck()
   elseif msg == "mini" then if ns.ToggleMini then ns.ToggleMini() end
+  elseif msg == "mini berufe" or msg == "mini wahl" then if ns.MiniPick then ns.MiniPick() end
   elseif msg == "fehler" or msg == "bug" or msg == "report" then if ns.ShowReport then ns.ShowReport() end
   elseif msg == "check" or msg == "test" then ns.Check()
   elseif ns.alias[msg] then ns.OpenWindow(ns.alias[msg])
