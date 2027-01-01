@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.4
+- Neue Berufsquests in Hyjal: „Ran an die Buletten“ (Kochen 275), „Ein nützliches Gebräu“ (Alchemie 300), „Die Munition Eurer Wahl“ (Ingenieurskunst 300), „Staub zu Staub“ (Verzauberkunst 300). Bei den drei Quests ab 300 steht dabei, dass nur eine Belohnung wählbar ist.
+- Bis zu 8 statt 6 Weg-Knöpfe für Berufsquests.
+- Geprüft: QuestieDB 1.1.20 (147 Berufsquests, 3.924 Händler-/Lehrerorte), Questie 12.23.1, Auctionator 361, WoW-Client 1.60.1.71619, Hotfixes bis 22.12.
+- New profession quests in Mount Hyjal: "Now We're Cooking" (Cooking 275), "A Useful Concoction" (Alchemy 300), "Choice Ammunition" (Engineering 300), "Dust to Dust" (Enchanting 300). The three skill 300 quests note that you can pick only one reward.
+- Up to 8 instead of 6 waypoint buttons for profession quests.
+- Checked against QuestieDB 1.1.20 (147 profession quests, 3,924 vendor/trainer locations), Questie 12.23.1, Auctionator 361, WoW client 1.60.1.71619, hotfixes up to Dec 22.
+
 ## 1.13.3
 - Mini-Fenster: mehrere Berufe gleichzeitig, untereinander mit je Jetzt-Karte und Weg-Knopf. Auswahl über das Zahnrad im Mini-Fenster, Rechtsklick, `/sp mini berufe` oder Optionen → „Mini: Berufe …“ (je Charakter). „Automatisch“ folgt wie bisher dem Beruf im großen Fenster.
 - Die Berufe im Mini-Fenster bleiben auch bei geschlossenem großen Fenster aktuell (Taschen, Zonenwechsel).
