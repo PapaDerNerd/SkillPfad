@@ -24,6 +24,8 @@ TOL = 2.0          # erlaubte Abweichung der Koordinaten (Kartenprozent)
 IGNORE = {2848, 2849, 2850, 2851, 2852, 2855, 2856, 2857, 2858, 2859,      # Wildleder-Teile (Hinweis Wildlederruestung)
           7649, 7650, 7651, 7653, 7654, 7655, 7656, 7657, 7658, 7659,      # Thorium-Baende / Imperiale Teile
           4083,                                                            # Der spektrale Kelch (Bergbau-Hinweis)
+          96405, 96415, 96423,                                             # Hyjal-Folgequests (Ruf 9000), noch ohne deutschen Namen
+          95359,                                                           # Empfehlungsschreiben (Questreihe legendaerer Stab)
           98287}                                                           # Zelten: Ingenieur-Variante (Allianz bereits drin)
 
 # ------------------------------------------------------------ QuestieDB lesen (toc-Metadaten: Base64 + CBOR)
