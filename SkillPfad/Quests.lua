@@ -45,6 +45,8 @@ ns.quests = {
     { 285, "B", "Geteiltes Wissen", "Calandrath", "Silithus", "Lvl 54: Bring the Torn Recipe Page to Calandrath at the inn in Cenarion Hold.", 1451, 51.9, 39.2 },
     { 300, "A", "Der Held des Tages", "Wulmort Jinglepocket", "Eisenschmiede", "Lvl 40: 1 Tiefsteinsalz + 5 Gold -> Gepökelte Stechpalme.", 1455, 33.7, 67.2 },
     { 300, "H", "Der Held des Tages", "Kaymard Copperpinch", "Orgrimmar", "Lvl 40: 1 Tiefsteinsalz + 5 Gold -> Gepökelte Stechpalme.", 1454, 53.3, 66.5 },
+    { 275, "A", "Ran an die Buletten", "Hnaz Blunderflame", "Hyjal", "Lvl 54: 6 Pikante Hirschfrikadellen abgeben (Kochen 225, Rezept bei Qia in Winterquell, oder AH). Belohnung ist ein Kochrezept ab Skill 275.", 2482, 15.6, 50.0 },
+    { 275, "H", "Ran an die Buletten", "Ortak Lomgok", "Hyjal", "Lvl 54: 6 Pikante Hirschfrikadellen abgeben (Kochen 225, Rezept bei Qia in Winterquell, oder AH). Belohnung ist ein Kochrezept ab Skill 275.", 2482, 12.9, 52.9 },
   },
   ersthilfe = {
     { 1, "A", "Grundlagen des Zeltens: Erste Hilfe", "Sam Sarsaparilla", "Wald von Elwynn", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Michelle Belle (Wald von Elwynn) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1429, 44.9, 63.4 },
@@ -62,6 +64,7 @@ ns.quests = {
     { 20, "A", "Elixiere für die Bladeleafs", "Syral Bladeleaf", "Teldrassil", "Lvl 4: Benötigt/abzugeben: Elixier der Löwenstärke, Elixier der schwachen Verteidigung.", 1438, 56.1, 57.7 },
     { 210, "A", "Reagenzien-Suche im Ödland II", "Ghak Healtouch", "Loch Modan", "Lvl 40: Leere Gefäße an Feuerdrachen im Ödland füllen.", 1432, 37.1, 49.4 },
     { 210, "H", "Reagenzien-Suche im Ödland II", "Jarkal Mossmeld", "Ödland", "Lvl 40: Leere Gefäße an Feuerdrachen im Ödland füllen.", 1418, 2.4, 46.1 },
+    { 300, "B", "Ein nützliches Gebräu", "Aisarra Nightmeadow", "Hyjal", "Lvl 60, Ruf Freundlich bei den Wächtern des Hyjal: nur EINES von vier Fläschchen-Rezepten wählbar, vorher überlegen.", 2482, 71.1, 51.2 },
   },
   schmied = {
     { 1, "A", "Grundlagen des Zeltens: Schmiedekunst", "Sam Sarsaparilla", "Wald von Elwynn", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Schmied Argus (Wald von Elwynn) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1429, 44.9, 63.4 },
@@ -123,6 +126,7 @@ ns.quests = {
     { 200, "H", "Der Schwur der Geheimhaltung", "Oglethorpe Obnoticus", "Schlingendorntal", "Lvl 30: Benötigt/abzugeben: Oglethorpes unterschriebener Schwur.", 1434, 28.4, 76.3 },
     { 225, "A", "Reparieren geht über Studieren", "Hnaz Blunderflame", "Hyjal", "Lvl 54: 2 Mithrilgehäuse + 1 Mechanisches Reparierset abgeben.", 2482, 15.6, 50.0 },
     { 250, "B", "Euer eigener Yeti", "Umi Rumplesnicker", "Winterquell", "Lvl 55.", 1452, 60.9, 37.6 },
+    { 300, "B", "Die Munition Eurer Wahl", "Aisarra Nightmeadow", "Hyjal", "Lvl 60, Ruf Freundlich bei den Wächtern des Hyjal: nur EINEN der angebotenen Baupläne wählbar, vorher überlegen.", 2482, 71.1, 51.2 },
   },
   schneider = {
     { 1, "A", "Grundlagen des Zeltens: Schneiderei", "Sam Sarsaparilla", "Wald von Elwynn", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Eldrin (Wald von Elwynn) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1429, 44.9, 63.4 },
@@ -139,6 +143,7 @@ ns.quests = {
     { 1, "H", "Grundlagen des Zeltens: Verzauberkunst", "Brakk", "Durotar", "Lvl 4 (Zelten, nach „Die große weite Welt“): Lager-Item deines Berufs bei Jhag (Orgrimmar) lernen. Gibt es auch bei den Abenteurern der anderen Startgebiete.", 1411, 52.0, 47.3 },
     { 200, "A", "Salbe durch Entzauberung", "Arathandris Silversky", "Teufelswald", "Lvl 48: Benötigt/abzugeben: Geringe Netheressenz.", 1448, 54.1, 86.8 },
     { 200, "H", "Salbe durch Entzauberung", "Maybess Riverbreeze", "Teufelswald", "Lvl 48: Benötigt/abzugeben: Geringe Netheressenz.", 1448, 46.8, 83.1 },
+    { 300, "B", "Staub zu Staub", "Aisarra Nightmeadow", "Hyjal", "Lvl 60, Ruf Freundlich bei den Wächtern des Hyjal: nur EINE von vier Formeln wählbar, vorher überlegen.", 2482, 71.1, 51.2 },
   },
   bergbau = {
     { 1, "A", "Material für die Schmiede", "Morhan Coppertongue", "Loch Modan", "Lvl 15: 10 Bronzebarren abgeben.", 1432, 34.0, 46.5 },
@@ -206,14 +211,14 @@ function ns.QuestLines(key, rank)
   return L
 end
 
--- Wegpunkt-Buttons zu den Questgebern (max. 6)
+-- Wegpunkt-Buttons zu den Questgebern (max. 8)
 function ns.QuestActions(key, rank)
   local q = ns.quests and ns.quests[key]
   local out = {}
   if not q then return out end
   local fac, seen = myFaction(), {}
   for _, e in ipairs(q) do
-    if relevant(e, rank, fac) and #out < 6 then
+    if relevant(e, rank, fac) and #out < 8 then
       local id = e[4] .. e[8] .. e[9]
       if not seen[id] then
         seen[id] = true
